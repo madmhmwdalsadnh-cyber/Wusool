@@ -1,0 +1,11 @@
+node_modules/
+build/
+dist/
+dev-dist/
+public/wusool-app.html
+public/wusool-app.zip
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example

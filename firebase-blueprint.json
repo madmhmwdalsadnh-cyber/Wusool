@@ -1,0 +1,401 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Public user profile and social counters",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 100 },
+        "handle": { "type": "string", "maxLength": 60 },
+        "avatar": { "type": "string" },
+        "coverImage": { "type": "string" },
+        "bio": { "type": "string", "maxLength": 400 },
+        "followersCount": { "type": "number" },
+        "followingCount": { "type": "number" },
+        "friendsCount": { "type": "number" },
+        "viewsCount": { "type": "number" },
+        "isVerified": { "type": "boolean" },
+        "phoneVerified": { "type": "boolean" },
+        "interests": { "type": "array" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "name", "handle", "avatar"]
+    },
+    "UserPrivateSettings": {
+      "title": "UserPrivateSettings",
+      "description": "Owner-only PII, privacy, notification, and media settings",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "phoneNumber": { "type": "string", "maxLength": 30 },
+        "whoCanMessage": { "type": "string", "enum": ["everyone", "friends"] },
+        "whoCanCall": { "type": "string", "enum": ["everyone", "friends"] },
+        "showOnlineStatus": { "type": "boolean" },
+        "showReadReceipts": { "type": "boolean" },
+        "privateAccount": { "type": "boolean" },
+        "notifyLikes": { "type": "boolean" },
+        "notifyComments": { "type": "boolean" },
+        "notifyFriends": { "type": "boolean" },
+        "notifyLive": { "type": "boolean" },
+        "autoplayReels": { "type": "boolean" },
+        "dataSaver": { "type": "boolean" },
+        "runInBackground": { "type": "boolean" },
+        "backgroundAlerts": { "type": "boolean" },
+        "lastBackupDate": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["updatedAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Social media post document",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "authorHandle": { "type": "string", "maxLength": 60 },
+        "authorAvatar": { "type": "string" },
+        "content": { "type": "string", "maxLength": 2000 },
+        "image": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "tags": { "type": "array" },
+        "likesCount": { "type": "number" },
+        "likedBy": { "type": "array" },
+        "commentsCount": { "type": "number" },
+        "sharesCount": { "type": "number" },
+        "viewsCount": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "createdAtMs": { "type": "number" }
+      },
+      "required": ["authorId", "authorName", "content"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Persistent comment on a feed post",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "authorAvatar": { "type": "string" },
+        "text": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string" },
+        "createdAtMs": { "type": "number" }
+      },
+      "required": ["postId", "authorId", "authorName", "text"]
+    },
+    "Reel": {
+      "title": "Reel",
+      "description": "Short video reel metadata document",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "authorHandle": { "type": "string", "maxLength": 60 },
+        "authorAvatar": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "musicTitle": { "type": "string", "maxLength": 160 },
+        "caption": { "type": "string", "maxLength": 1000 },
+        "likesCount": { "type": "number" },
+        "likedBy": { "type": "array" },
+        "commentsCount": { "type": "number" },
+        "sharesCount": { "type": "number" },
+        "viewsCount": { "type": "number" },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "string" },
+        "createdAtMs": { "type": "number" }
+      },
+      "required": ["authorId", "authorName", "caption"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "User-published 24-hour story slide (image or video)",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "authorAvatar": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "caption": { "type": "string", "maxLength": 500 },
+        "viewedBy": { "type": "array" },
+        "createdAt": { "type": "string" },
+        "createdAtMs": { "type": "number" },
+        "expiresAtMs": { "type": "number" }
+      },
+      "required": ["authorId", "authorName", "mediaUrl", "mediaType", "createdAtMs", "expiresAtMs"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Chunked video media manifest for cross-user reels and stories",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "mimeType": { "type": "string", "maxLength": 100 },
+        "totalChunks": { "type": "number" },
+        "totalBytes": { "type": "number" },
+        "createdAtMs": { "type": "number" }
+      },
+      "required": ["ownerId", "mimeType", "totalChunks", "totalBytes", "createdAtMs"]
+    },
+    "MediaChunk": {
+      "title": "MediaChunk",
+      "description": "Ordered base64 binary slice of a shared MediaAsset",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "mediaId": { "type": "string" },
+        "index": { "type": "number" },
+        "data": { "type": "string" }
+      },
+      "required": ["ownerId", "mediaId", "index", "data"]
+    },
+    "ReelComment": {
+      "title": "ReelComment",
+      "description": "Persistent comment on a video reel",
+      "type": "object",
+      "properties": {
+        "reelId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "authorHandle": { "type": "string", "maxLength": 60 },
+        "authorAvatar": { "type": "string" },
+        "text": { "type": "string", "maxLength": 1000 },
+        "likesCount": { "type": "number" },
+        "likedBy": { "type": "array" },
+        "createdAt": { "type": "string" },
+        "createdAtMs": { "type": "number" }
+      },
+      "required": ["reelId", "authorId", "authorName", "text"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "Follower relationship between two users",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "followingId": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["followerId", "followingId"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Friend request or accepted friendship between two users",
+      "type": "object",
+      "properties": {
+        "fromId": { "type": "string" },
+        "fromName": { "type": "string", "maxLength": 100 },
+        "fromHandle": { "type": "string", "maxLength": 60 },
+        "fromAvatar": { "type": "string" },
+        "toId": { "type": "string" },
+        "toName": { "type": "string", "maxLength": 100 },
+        "toHandle": { "type": "string", "maxLength": 60 },
+        "toAvatar": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "participants": { "type": "array" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["fromId", "toId", "status", "participants"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Direct text or voice message between users",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string", "maxLength": 100 },
+        "recipientId": { "type": "string" },
+        "chatId": { "type": "string" },
+        "participants": { "type": "array" },
+        "text": { "type": "string", "maxLength": 3000 },
+        "audioData": { "type": "string" },
+        "audioDuration": { "type": "number" },
+        "isEncrypted": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "createdAtMs": { "type": "number" }
+      },
+      "required": ["senderId", "recipientId", "participants", "isEncrypted"]
+    },
+    "ChatGroup": {
+      "title": "ChatGroup",
+      "description": "Group chat room with creator, admins, and bounded members list",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "avatar": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "memberIds": { "type": "array" },
+        "adminIds": { "type": "array" },
+        "lastMessageText": { "type": "string", "maxLength": 200 },
+        "lastMessageSender": { "type": "string", "maxLength": 100 },
+        "lastMessageAtMs": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "createdAtMs": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "creatorId", "memberIds", "adminIds", "createdAtMs"]
+    },
+    "GroupMessage": {
+      "title": "GroupMessage",
+      "description": "Text or voice message inside a chat group",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string", "maxLength": 100 },
+        "senderAvatar": { "type": "string" },
+        "text": { "type": "string", "maxLength": 3000 },
+        "audioData": { "type": "string" },
+        "audioDuration": { "type": "number" },
+        "createdAt": { "type": "string" },
+        "createdAtMs": { "type": "number" }
+      },
+      "required": ["groupId", "senderId", "senderName", "createdAtMs"]
+    },
+    "LiveStream": {
+      "title": "LiveStream",
+      "description": "Live audio/video broadcast session",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "hostName": { "type": "string", "maxLength": 100 },
+        "hostHandle": { "type": "string", "maxLength": 60 },
+        "hostAvatar": { "type": "string" },
+        "title": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["live", "ended"] },
+        "viewersCount": { "type": "number" },
+        "likesCount": { "type": "number" },
+        "startedAt": { "type": "string" },
+        "startedAtMs": { "type": "number" },
+        "endedAt": { "type": "string" }
+      },
+      "required": ["hostId", "hostName", "title", "status"]
+    },
+    "LiveComment": {
+      "title": "LiveComment",
+      "description": "Live chat message during a broadcast",
+      "type": "object",
+      "properties": {
+        "streamId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "authorAvatar": { "type": "string" },
+        "text": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string" },
+        "createdAtMs": { "type": "number" }
+      },
+      "required": ["streamId", "authorId", "authorName", "text"]
+    },
+    "Community": {
+      "title": "Community",
+      "description": "Group or discussion community",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "category": { "type": "string", "maxLength": 60 },
+        "isPrivate": { "type": "boolean" },
+        "membersCount": { "type": "number" },
+        "members": { "type": "array" },
+        "rules": { "type": "array" },
+        "coverImage": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["name", "description", "category", "createdBy"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Content safety report for trust and security moderation",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Public user profiles"
+    },
+    "/users/{userId}/private/{settingDocId}": {
+      "schema": "UserPrivateSettings",
+      "description": "Private user settings and PII restricted to owner"
+    },
+    "/posts/{postId}": {
+      "schema": "Post",
+      "description": "Feed posts"
+    },
+    "/postComments/{commentId}": {
+      "schema": "PostComment",
+      "description": "Persistent feed post comments"
+    },
+    "/reels/{reelId}": {
+      "schema": "Reel",
+      "description": "User-published short video reels"
+    },
+    "/stories/{storyId}": {
+      "schema": "Story",
+      "description": "User-published 24-hour story slides visible across users"
+    },
+    "/mediaAssets/{mediaId}": {
+      "schema": "MediaAsset",
+      "description": "Shared video media manifests"
+    },
+    "/mediaAssets/{mediaId}/chunks/{chunkId}": {
+      "schema": "MediaChunk",
+      "description": "Ordered binary chunks for shared video assets"
+    },
+    "/reelComments/{commentId}": {
+      "schema": "ReelComment",
+      "description": "Persistent video reel comments"
+    },
+    "/follows/{followId}": {
+      "schema": "Follow",
+      "description": "Follower relationships"
+    },
+    "/friendRequests/{requestId}": {
+      "schema": "FriendRequest",
+      "description": "Friend requests and friendships"
+    },
+    "/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Direct text and voice messages"
+    },
+    "/chatGroups/{groupId}": {
+      "schema": "ChatGroup",
+      "description": "Group chats with creator, admins, and members"
+    },
+    "/chatGroups/{groupId}/messages/{messageId}": {
+      "schema": "GroupMessage",
+      "description": "Group chat text and voice messages"
+    },
+    "/liveStreams/{streamId}": {
+      "schema": "LiveStream",
+      "description": "Live audio/video broadcasts"
+    },
+    "/liveComments/{commentId}": {
+      "schema": "LiveComment",
+      "description": "Live broadcast comments"
+    },
+    "/communities/{communityId}": {
+      "schema": "Community",
+      "description": "Groups and communities"
+    },
+    "/reports/{reportId}": {
+      "schema": "Report",
+      "description": "Content safety reports"
+    }
+  }
+}

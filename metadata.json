@@ -1,0 +1,11 @@
+{
+  "name": "Remix Wusool Social Network",
+  "description": "منصة تواصل اجتماعي ذكية وشاملة تدعم الريلز، القصص، الدردشات المشفرة، المجتمعات، نظام التحقق، والوضع الليلي",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
